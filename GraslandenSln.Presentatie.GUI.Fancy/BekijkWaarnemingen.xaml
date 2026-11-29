@@ -1,0 +1,299 @@
+﻿<Window x:Class="GraslandenSln.Presentatie.GUI.Fancy.BekijkWaarnemingen"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GraslandenSln.Presentatie.GUI.Fancy"
+        mc:Ignorable="d"
+        Title="Bekijk"
+        Height="860"
+        Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="#F7F9FC">
+    <Window.Resources>
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#2563EB"/>
+        <SolidColorBrush x:Key="PrimaryLightBrush" Color="#EEF4FF"/>
+        <SolidColorBrush x:Key="CardBrush" Color="White"/>
+        <SolidColorBrush x:Key="BorderBrushSoft" Color="#D9E2F2"/>
+        <SolidColorBrush x:Key="TextDarkBrush" Color="#0F172A"/>
+        <SolidColorBrush x:Key="TextGrayBrush" Color="#475569"/>
+
+        <!-- Rounded button -->
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Soft button -->
+        <Style x:Key="SoftButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="#EAF1FF"/>
+            <Setter Property="Foreground" Value="#2563EB"/>
+        </Style>
+
+        <!-- ComboBox -->
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Padding" Value="8,2"/>
+            <Setter Property="Margin" Value="0,6,0,0"/>
+        </Style>
+
+        <!-- Labels -->
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Foreground" Value="{StaticResource TextDarkBrush}"/>
+            <Setter Property="Padding" Value="0"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="10"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0"
+                    Width="100"
+                    Height="42"
+                    Content="← Terug"
+                    Style="{StaticResource SoftButton}"
+                    Click="TerugButton_Click"/>
+
+            <StackPanel Grid.Column="0"
+                        Grid.ColumnSpan="2"
+                        HorizontalAlignment="Center">
+                <TextBlock Text="Bekijk gegevens"
+                           FontSize="38"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource TextDarkBrush}"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock Text="Selecteer een campus, perceel en jaartal"
+                           FontSize="16"
+                           Margin="0,6,0,0"
+                           Foreground="{StaticResource TextGrayBrush}"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- FILTER CARD -->
+        <Border Grid.Row="2"
+                Background="{StaticResource CardBrush}"
+                BorderBrush="{StaticResource BorderBrushSoft}"
+                BorderThickness="1"
+                CornerRadius="18"
+                Padding="10">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="25"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="25"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="25"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Campus -->
+                <StackPanel Grid.Column="0">
+                    <Label Content="Campus"/>
+                    <ComboBox x:Name="CampusComboBox" SelectionChanged="CampusComboBox_SelectionChanged"/>
+                </StackPanel>
+
+                <!-- Grasland -->
+                <StackPanel Grid.Column="2">
+                    <Label Content="Perceel"/>
+                    <ComboBox x:Name="GraslandComboBox" SelectionChanged="GraslandComboBox_SelectionChanged" IsEnabled="False"/>
+                </StackPanel>
+
+                <!-- Jaar -->
+                <StackPanel Grid.Column="4">
+                    <Label Content="Jaartal"/>
+                    <ComboBox x:Name="JaartalComboBox" SelectionChanged="JaartalComboBox_SelectionChanged" IsEnabled="False"/>
+                </StackPanel>
+
+                <!-- Button -->
+                <Button Grid.Column="6" x:Name="BekijkButton" Content="Bekijk" Style="{StaticResource PrimaryButton}" Height="38" VerticalAlignment="Bottom" Click="BekijkButton_Click"/>
+
+            </Grid>
+        </Border>
+
+        <!-- CONTENT -->
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- LEFT PANEL -->
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- BLOK 1: VERGELIJKEN -->
+                <Border Grid.Row="0"
+                    Background="White"
+                    BorderBrush="{StaticResource BorderBrushSoft}"
+                    BorderThickness="1"
+                    CornerRadius="18"
+                    Padding="10">
+
+                    <StackPanel>
+                        <TextBlock Text="Vergelijken"
+                            FontSize="22"
+                            FontWeight="Bold"
+                            Foreground="{StaticResource TextDarkBrush}"/>
+
+                        <TextBlock Text="Kies een jaar om te vergelijken"
+                            Margin="0,8,0,0"
+                            FontSize="15"
+                            Foreground="{StaticResource TextGrayBrush}"/>
+
+                        <ComboBox Margin="0,10,0,0" x:Name="VergelijkJaartalComboBox" IsEnabled="False"/>
+
+                        <Button Margin="0,12,0,0"
+                            Height="42"
+                            Content="Vergelijk"
+                            Style="{StaticResource PrimaryButton}"
+                            Click="VergelijkButton_Click"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- BLOK 2: INFO -->
+                <Border Grid.Row="2"
+                    Background="White"
+                    BorderBrush="{StaticResource BorderBrushSoft}"
+                    BorderThickness="1"
+                    CornerRadius="18"
+                    Padding="10">
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Text="Informatie:"
+                                FontSize="22"
+                                FontWeight="Bold"
+                                Margin="0,0,0,10"
+                                Foreground="{StaticResource TextDarkBrush}"/>
+                            <TextBlock x:Name="PerceelTextBlock" Text="Perceel:" FontSize="15" Margin="0,5" FontWeight="DemiBold"/>
+                            <TextBlock x:Name="OppervlakteTextBlock" Text="Oppervlakte:" FontSize="15" Margin="0,5" FontWeight="DemiBold"/>
+                            <TextBlock x:Name="TypebeheerTextBlock" Text="Beheertype:" FontSize="15" Margin="0,5" FontWeight="DemiBold"/>
+
+                            <Separator Margin="0,10"/>
+
+                            <TextBlock x:Name="AantalSoortenTextBlock" Text="Aantal soorten:" FontSize="15" Margin="0,5"/>
+                            <TextBlock x:Name="AantalSleutelsoortenTextBlock" Text="Aantal sleutelsoorten:" FontSize="15" Margin="0,5"/>
+                            <TextBlock x:Name="AantalBegeleidendeSoortenTextBlock" Text="Aantal begeleidende soorten:" FontSize="15" Margin="0,5"/>
+                            <TextBlock x:Name="AantalAlgemeneSoortenTextBlock" Text="Aantal algemene soorten:" FontSize="15" Margin="0,5"/>
+                            <TextBlock x:Name="AantalRuderaleSoortenTextBlock" Text="Aantal ruderale soorten:" FontSize="15" Margin="0,5"/>
+                            <TextBlock x:Name="AantalInvasieveSoortenTextBlock" Text="Aantal invasieve soorten:" FontSize="15" Margin="0,5"/>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                </Border>
+
+            </Grid>
+            <!-- RIGHT TABLE -->
+            <Border Grid.Column="2"
+                    Background="White"
+                    BorderBrush="{StaticResource BorderBrushSoft}"
+                    BorderThickness="1"
+                    CornerRadius="18"
+                    Padding="10">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="12"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Waarnemingoverzicht"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource TextDarkBrush}"/>
+
+                    <ListView Grid.Row="2"
+                              FontSize="14"
+                              BorderThickness="0"
+                              x:Name="PlantWaarnemingenListView">
+                            
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn Width="150" Header="Latijnse naam" DisplayMemberBinding="{Binding PlantDto.LatijnseNaam}"/>
+                                <GridViewColumn Width="150" Header="NL naam" DisplayMemberBinding="{Binding PlantDto.NederlandseNaam}"/>
+                                <GridViewColumn Width="80" Header="Vocht" DisplayMemberBinding="{Binding PlantDto.VochtWeergave}"/>
+                                <GridViewColumn Width="80" Header="Zuurte" DisplayMemberBinding="{Binding PlantDto.ZuurWeergave}"/>
+                                <GridViewColumn Width="80" Header="Stikstof" DisplayMemberBinding="{Binding PlantDto.StikstofWeergave}"/>
+                                <GridViewColumn Width="100" Header="Beoordeling" DisplayMemberBinding="{Binding PlantDto.BeoordelingWeergave}"/>
+                                <GridViewColumn Width="100" Header="Bedekking" DisplayMemberBinding="{Binding BedekkingWeergave}"/>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </Grid>
+            </Border>
+        </Grid>
+        <Grid Grid.Row="7">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                x:Name="TipsBox"
+                Padding="16"
+                CornerRadius="14"
+                Background="#EEF4FF">
+
+                <TextBlock Text="Tips: Selecteer bovenaan een campus, perceel en jaartal om een waarneming te bekijken"
+                            FontSize="15"
+                            Foreground="{StaticResource TextGrayBrush}"
+                            VerticalAlignment="Center"/>
+            </Border>
+
+            <Button Grid.Column="2"
+                    x:Name="ExporteerExcelButton"
+                    Content="Exporteer naar Excel"
+                    Style="{StaticResource SoftButton}"
+                    Height="38"
+                    Padding="14,0"
+                    FontSize="14"
+                    VerticalAlignment="Center"
+                    Click="ExporteerExcelButton_Click"/>
+        </Grid>
+    </Grid>
+</Window>

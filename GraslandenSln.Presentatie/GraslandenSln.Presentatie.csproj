@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+	<OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Raffinert.FuzzySharp" Version="4.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GraslandenSln.Domein\GraslandenSln.Domein.csproj" />
+    <ProjectReference Include="..\GraslandenSln.Persistentie.DB\GraslandenSln.Persistentie.DB.csproj" />
+    <ProjectReference Include="..\GraslandenSln.Persistentie\GraslandenSln.Persistentie.Bestand.csproj" />
+    <ProjectReference Include="..\GraslandenSln.Presentatie.GUI\GraslandenSln.Presentatie.GUI.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Indicator_values_Tichy_et_al 2022-11-29_ellenbergwaarden.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Inventarisatie_HOGENT-graslanden.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="vertaallijst Latijn Nederlands.xlsx">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

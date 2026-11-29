@@ -1,0 +1,62 @@
+<Window x:Class="GraslandenSln.Presentatie.GUI.GraslandToevoegen"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GraslandenSln.Presentatie.GUI"
+        mc:Ignorable="d"
+        Title="Grasland toevoegen" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.2*"/>
+            <RowDefinition Height="0.2*"/>
+            <RowDefinition Height="0.2*"/>
+            <RowDefinition Height="0.2*"/>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="0.5*"/>
+        </Grid.RowDefinitions>
+
+        <Button Background="AliceBlue" Grid.Column="0" Click="TerugButtonClick" Content="Terug" Margin="5"/>
+
+        <Label Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Content="Campus:"
+               HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+        <ComboBox Name="CampusComboBox" Grid.Row="1" Grid.Column="3" Grid.ColumnSpan="2"
+                  VerticalContentAlignment="Center">
+            <ComboBoxItem>Bijloke</ComboBoxItem>
+            <ComboBoxItem>Bottelare</ComboBoxItem>
+            <ComboBoxItem>Ledeganck</ComboBoxItem>
+            <ComboBoxItem>Melle</ComboBoxItem>
+            <ComboBoxItem>Schoonmeersen</ComboBoxItem>
+            <ComboBoxItem>Vesalius</ComboBoxItem>
+        </ComboBox>
+
+        <Label Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="Oppervlakte (m²):"
+               HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+        <TextBox Name="OppervlakteTextBox" Grid.Row="2" Grid.Column="3" Grid.ColumnSpan="2"
+                 VerticalContentAlignment="Center" Text=""
+                 PreviewTextInput="OppervlakteTextBox_PreviewTextInput"/>
+
+        <Label Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Content="Typebeheer:"
+               HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+        <ComboBox Name="TypebeheerComboBox" Grid.Row="3" Grid.Column="3" Grid.ColumnSpan="2"
+                  VerticalContentAlignment="Center">
+            <ComboBoxItem>Intensief</ComboBoxItem>
+            <ComboBoxItem>Extensief</ComboBoxItem>
+            <ComboBoxItem>Netheidsboord</ComboBoxItem>
+            <ComboBoxItem>Schapenweide</ComboBoxItem>
+        </ComboBox>
+
+        <Button Background="AliceBlue" FontSize="28" Grid.Row="5" Grid.ColumnSpan="2" Margin="5"
+                Content="Toevoegen" Click="ToevoegenButtonClick"/>
+        <Button Background="AliceBlue" FontSize="28" Grid.Row="5" Grid.ColumnSpan="2" Grid.Column="3" Margin="5"
+                Content="Resetten" Click="ResetButtonClick"/>
+    </Grid>
+</Window>

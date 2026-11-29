@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="GraslandenSln.Domein.Tests/GraslandenSln.Domein.Tests.csproj" Id="d4389c23-ef26-4291-81b7-e8275171cde7" />
+  <Project Path="GraslandenSln.Domein/GraslandenSln.Domein.csproj" />
+  <Project Path="GraslandenSln.Persistentie.DB/GraslandenSln.Persistentie.DB.csproj" Id="6e2a04d5-48a6-412e-93a6-00347f22ea33" />
+  <Project Path="GraslandenSln.Persistentie/GraslandenSln.Persistentie.Bestand.csproj" />
+  <Project Path="GraslandenSln.Presentatie.GUI.Fancy/GraslandenSln.Presentatie.GUI.Fancy.csproj" Id="3fbb9717-8c00-44ba-8098-244353b66bfc" />
+  <Project Path="GraslandenSln.Presentatie.GUI/GraslandenSln.Presentatie.GUI.csproj" Id="9e4148bd-74d7-4f10-9933-7975917c95bd" />
+  <Project Path="GraslandenSln.Presentatie/GraslandenSln.Presentatie.csproj" />
+</Solution>

@@ -1,0 +1,104 @@
+﻿<Window x:Class="GraslandenSln.Presentatie.GUI.Waarnemen"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GraslandenSln.Presentatie.GUI"
+        xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+        mc:Ignorable="d"
+        Title="Waarnemen" Height="450" Width="800">
+    <Grid Margin="10" Name="scherm">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.2*"/>
+            <RowDefinition Height="0.2*"/>
+            <RowDefinition Height="1.5*"/>
+            <RowDefinition Height="0.6*"/>
+            <RowDefinition Height="0.5*"/>
+        </Grid.RowDefinitions>
+        
+        <Button Background="AliceBlue" Grid.Column="0" Click="TerugButton_Click" Content="Terug"/>
+
+        <Label Content="Campus:" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.ColumnSpan="2" Height="36" Margin="0,0,178,0" Grid.RowSpan="2" VerticalAlignment="Bottom"/>
+        <ComboBox Name="campusCombobox" Grid.Row="1" Grid.Column="1" VerticalContentAlignment="Center">
+            <ComboBoxItem Name="Bijloke">Bijloke</ComboBoxItem>
+            <ComboBoxItem Name="Bottelare">Bottelare</ComboBoxItem>
+            <ComboBoxItem Name="Ledeganck">Ledeganck</ComboBoxItem>
+            <ComboBoxItem Name="Melle">Melle</ComboBoxItem>
+            <ComboBoxItem Name="Schoonmeersen">Schoonmeersen</ComboBoxItem>
+            <ComboBoxItem Name="Vesalius">Vesalius</ComboBoxItem>
+        </ComboBox>
+
+        <Label Grid.Row="1" Grid.Column="3" Content="Perceel:" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+        <ComboBox Name="perceelCombobox" Grid.Row="1" Grid.Column="4">
+            <ComboBoxItem Name="Perceel1">Perceel1</ComboBoxItem>
+        </ComboBox>
+
+        <!--
+        probeerde een lijn toe te voegen
+        <Canvas Grid.Row="1" Grid.ColumnSpan="5" Height="20" Width="1000">
+            <Line Margin="10 5" X1="10" X2="800" Y1="15" Y2="15" Stroke="Black" StrokeThickness="1"/>
+        </Canvas>-->
+        
+
+
+        <Grid x:Name="gridAdd" Grid.Row="2" Grid.ColumnSpan="5" Margin="5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.5*"/>
+                <ColumnDefinition Width="0.5*"/>
+                <ColumnDefinition Width="0.25"/>
+                <ColumnDefinition Width="0.5*"/>
+                <ColumnDefinition Width="0.5*"/>
+                <ColumnDefinition Width="0.5*"/>
+                <ColumnDefinition Width="0.5*"/>
+
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Label Name="PlantLabel0" Grid.Row="0" Content="Plantensoort:" HorizontalContentAlignment="Center" Padding="10"/>
+                        
+            <ComboBox Name="PlantComboBox0" Grid.Row="0" Grid.Column="1" IsEditable="True" IsTextSearchEnabled="False">
+                <ComboBoxItem Name="plant1">plant1</ComboBoxItem>
+                <ComboBoxItem Name="plant2">plant2</ComboBoxItem>
+                <ComboBoxItem Name="plant3">plant3</ComboBoxItem>
+                <ComboBoxItem Name="plant4">plant4</ComboBoxItem>
+            </ComboBox>
+
+            <Label Name="BedekkingsklasseLabel0" Grid.Row="0" Grid.Column="3" Content="Bedekkingsklasse:" HorizontalContentAlignment="Center" Padding="10"/>
+            
+            <ComboBox Name="BedekkingsklasseTextbox0" Grid.Row="0" Grid.Column="4" IsEditable="True" IsTextSearchEnabled="False">
+                <ComboBoxItem Name="klasseE">E</ComboBoxItem>
+                <ComboBoxItem Name="klasseVZ">VZ</ComboBoxItem>
+                <ComboBoxItem Name="klasseVVZ">VVZ</ComboBoxItem>
+                <ComboBoxItem Name="klasseVVA">VVA</ComboBoxItem>
+                <ComboBoxItem Name="klasseVA">VA</ComboBoxItem>
+                <ComboBoxItem Name="klasseH">H</ComboBoxItem>
+                <ComboBoxItem Name="klasseD">D</ComboBoxItem>
+            </ComboBox>
+
+            <Label Name="OpmerkingLabel0" Grid.Row="0" Grid.Column="5" Content="Opmerking:"/>
+            <TextBox Name="OpmerkingTextbox0" Grid.Row="0" Grid.Column="6"/>
+
+        </Grid>
+        
+        <Button Background="AliceBlue" Margin="10" Grid.Row="3" FontSize="30" Content="+" Click="PlusButton_Click"/>
+        
+        <Button Background="AliceBlue" FontSize="28" Grid.Row="4" Grid.ColumnSpan="2" Content="Opslaan" Click="OpslaanButton_Click"/>
+        <Button Background="AliceBlue" FontSize="28" Grid.Row="4" Grid.ColumnSpan="2" Grid.Column="3" Content="Resetten" Click="ResetButton_Click"/>
+
+    </Grid>
+</Window>

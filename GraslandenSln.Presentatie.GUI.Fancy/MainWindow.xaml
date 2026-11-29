@@ -1,0 +1,241 @@
+﻿<Window x:Class="GraslandenSln.Presentatie.GUI.Fancy.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GraslandenSln.Presentatie.GUI.Fancy"
+        mc:Ignorable="d"
+        Title="MainWindow"
+        Height="720"
+        Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="#F7F9FC">
+    <Window.Resources>
+
+        <!-- Colors -->
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#2563EB"/>
+        <SolidColorBrush x:Key="PrimaryLightBrush" Color="#EAF1FF"/>
+        <SolidColorBrush x:Key="CardBorderBrush" Color="#D9E2F2"/>
+        <SolidColorBrush x:Key="TextDarkBrush" Color="#0F172A"/>
+        <SolidColorBrush x:Key="TextGrayBrush" Color="#475569"/>
+
+        <!-- Card Button Style -->
+        <Style x:Key="CardButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="25"/>
+            <Setter Property="Margin" Value="15"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Width" Value="320"/>
+            <Setter Property="Height" Value="430"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="18"
+                                SnapsToDevicePixels="True">
+
+                            <ContentPresenter HorizontalAlignment="Stretch"
+                                              VerticalAlignment="Stretch"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Blue Action Button -->
+        <Style x:Key="PrimaryActionButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="58"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="40">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center">
+            <TextBlock Text="Wat wilt u doen?"
+                       FontSize="48"
+                       FontWeight="Bold"
+                       Foreground="{StaticResource TextDarkBrush}"
+                       HorizontalAlignment="Center"/>
+
+            <TextBlock Text="Kies een optie om verder te gaan"
+                       FontSize="22"
+                       Margin="0,10,0,0"
+                       Foreground="{StaticResource TextGrayBrush}"
+                       HorizontalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Cards -->
+        <UniformGrid Grid.Row="2" Columns="3" HorizontalAlignment="Center">
+
+            <!-- Bekijk -->
+            <Button Style="{StaticResource CardButtonStyle}" Click="BekijkButtonClick">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="70"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Margin="0 40 0 0"
+                            Width="120"
+                            Height="120"
+                            CornerRadius="60"
+                            Background="{StaticResource PrimaryLightBrush}"
+                            HorizontalAlignment="Center">
+
+                        <TextBlock Text="👁"
+                                   FontSize="46"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Center"
+                                    />
+                    </Border>
+
+                    <TextBlock Grid.Row="1"
+                               Text="Bekijk"
+                               FontSize="34"
+                               FontWeight="SemiBold"
+                               Margin="0,25,0,0"
+                               Foreground="{StaticResource PrimaryBrush}"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Grid.Row="2"
+                               Text="Bekijk gegevens en informatie overzichtelijk."
+                               FontSize="20"
+                               Margin="10,20,10,0"
+                               Foreground="{StaticResource TextGrayBrush}"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"/>
+
+                    <Button Grid.Row="4"
+                            Style="{StaticResource PrimaryActionButton}"
+                            Content="Bekijk waarnemingen"
+                            />
+                </Grid>
+            </Button>
+
+            <!-- Waarnemen -->
+            <Button Style="{StaticResource CardButtonStyle}" Click="WaarnemenButtonClick">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="70"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Margin="0 40 0 0"
+                            Width="120"
+                            Height="120"
+                            CornerRadius="60"
+                            Background="{StaticResource PrimaryLightBrush}"
+                            HorizontalAlignment="Center">
+
+                        <TextBlock Text="🔭"
+                                   FontSize="42"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Center"/>
+                    </Border>
+
+                    <TextBlock Grid.Row="1"
+                               Text="Waarnemen"
+                               FontSize="34"
+                               FontWeight="SemiBold"
+                               Margin="0,25,0,0"
+                               Foreground="{StaticResource PrimaryBrush}"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Grid.Row="2"
+                               Text="Voer waarnemingen in en registreer nieuwe gegevens."
+                               FontSize="20"
+                               Margin="10,20,10,0"
+                               Foreground="{StaticResource TextGrayBrush}"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"/>
+
+                    <Button Grid.Row="4"
+                            Style="{StaticResource PrimaryActionButton}"
+                            Content="Nieuwe waarneming"/>
+                </Grid>
+            </Button>
+
+            <!-- Beheer -->
+            <Button Style="{StaticResource CardButtonStyle}" Click="BeheerButtonClick">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="70"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Margin="0 40 0 0"
+                            Width="120"
+                            Height="120"
+                            CornerRadius="60"
+                            Background="{StaticResource PrimaryLightBrush}"
+                            HorizontalAlignment="Center">
+
+                        <TextBlock Text="⚙"
+                                   FontSize="42"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Center"/>
+                    </Border>
+
+                    <TextBlock Grid.Row="1"
+                               Text="Beheer"
+                               FontSize="34"
+                               FontWeight="SemiBold"
+                               Margin="0,25,0,0"
+                               Foreground="{StaticResource PrimaryBrush}"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Grid.Row="2"
+                               Text="Beheer percelen, campussen en perceel beheertypes."
+                               FontSize="20"
+                               Margin="10,20,10,0"
+                               Foreground="{StaticResource TextGrayBrush}"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"/>
+
+                    <Button Grid.Row="4"
+                            Style="{StaticResource PrimaryActionButton}"
+                            Content="Naar beheer"/>
+                </Grid>
+            </Button>
+        </UniformGrid>
+    </Grid>
+</Window>

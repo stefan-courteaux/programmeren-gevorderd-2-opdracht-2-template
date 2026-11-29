@@ -1,0 +1,107 @@
+﻿<Window x:Class="GraslandenSln.Presentatie.GUI.Bekijk"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GraslandenSln.Presentatie.GUI"
+        mc:Ignorable="d"
+        Title="Bekijk" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="0.2*"/>
+            <RowDefinition Height="0.2*"/>
+            <RowDefinition Height="1.5*"/>
+            <RowDefinition Height="0.6*"/>
+            <RowDefinition Height="0.5*"/>
+        </Grid.RowDefinitions>
+
+        <Button Background="AliceBlue" Content="Terug" Click="TerugButton_Click"/>
+
+        
+        
+        <Label Content="Campus:" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Grid.Row="1" Grid.Column="0" VerticalAlignment="Bottom"/>
+        <ComboBox Name="campusCombobox" Grid.Row="1" Grid.Column="1" VerticalContentAlignment="Center">
+            <ComboBoxItem Name="Bijloke">Bijloke</ComboBoxItem>
+            <ComboBoxItem Name="Bottelare">Bottelare</ComboBoxItem>
+            <ComboBoxItem Name="Ledeganck">Ledeganck</ComboBoxItem>
+            <ComboBoxItem Name="Melle">Melle</ComboBoxItem>
+            <ComboBoxItem Name="Schoonmeersen">Schoonmeersen</ComboBoxItem>
+            <ComboBoxItem Name="Vesalius">Vesalius</ComboBoxItem>
+        </ComboBox>
+
+        <Label Grid.Row="1" Grid.Column="3" Content="Perceel:" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+        <ComboBox Name="perceelCombobox" Grid.Row="1" Grid.Column="4">
+            <ComboBoxItem Name="Perceel1">Perceel1</ComboBoxItem>
+        </ComboBox>
+
+        <Label Grid.Row="1" Grid.Column="6" Content="Jaar:" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"/>
+        <ComboBox Grid.Row="1" Grid.Column="7">
+            <ComboBoxItem Name="Jaar2023">2023</ComboBoxItem>
+            <ComboBoxItem Name="Jaar2024">2024</ComboBoxItem>
+            <ComboBoxItem Name="Jaar2025">2025</ComboBoxItem>
+        </ComboBox>
+
+        
+
+        <StackPanel Grid.Row="2" Grid.RowSpan="3" Grid.ColumnSpan="8">
+
+            <Border Margin="0 15 0 0" Grid.Row="1" Grid.ColumnSpan="8" Visibility="Visible" BorderBrush="Black" BorderThickness=" 0, 0, 0, 2"></Border>
+            
+
+
+
+        </StackPanel>
+
+        <StackPanel VerticalAlignment="Center" Margin="0 25 10 0" Grid.Row="2" Grid.RowSpan="3" Grid.ColumnSpan="2" Name="lvGemiddelden">
+
+            <TextBlock TextWrapping="Wrap" Grid.Column="0" Grid.Row="1">Kies een jaar om te vergelijken:</TextBlock>
+
+            <ComboBox Margin="0 5" Name="JaarComboBox" Grid.Row="1" Grid.Column="1">
+                <ComboBoxItem Name="Jaar2023a">2023</ComboBoxItem>
+                <ComboBoxItem Name="Jaar2024b">2024</ComboBoxItem>
+                <ComboBoxItem Name="Jaar2025c">2025</ComboBoxItem>
+            </ComboBox>
+
+            <Button Name="VergelijkButton" Click="VergelijkButton_Click" Background="AliceBlue" Height="20" Content="Vergelijk"/>
+
+            <Label Name="Perceel">Perceel: Bijl1</Label>
+            <Label Name="Oppervlakte">Oppervlakte: 365</Label>
+            <Label Name="Typebeheer">Typebeheer: Intensief</Label>
+            
+            <Border BorderBrush="Black" BorderThickness="0.5"/>
+            
+            <Label Name="AantalSoorten">Aantal soorten: 52</Label>
+            <Label Name="AantalGrasland">Aantal graslandsoorten: 14</Label>
+            <Label Name="AantalRuig">Aantal ruiggraslandsoorten: 4</Label>
+            <Label Name="AantalBegeleid">Aantal begeleiddende soorten: 9</Label>
+            <Label Name="AantalSleutel">Aantal sleutelsoorten: 0</Label>
+            <Label Name="AantalInvasief">Aantal invasieve exoten: 3</Label>
+        </StackPanel>
+
+        <ListView Margin="0 25 0 0" Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="6" Grid.RowSpan="3" Name="lvData" FontSize="12" Padding="2">
+            <ListView.View>
+                <GridView>
+                    <GridViewColumn Width="100" Header="Latijnse naam"></GridViewColumn>
+                    <GridViewColumn Width="70" Header="NL naam"></GridViewColumn>
+                    <GridViewColumn Width="60" Header="Vocht"></GridViewColumn>
+                    <GridViewColumn Width="60" Header="Zuurte"></GridViewColumn>
+                    <GridViewColumn Width="60" Header="Stikstof"></GridViewColumn>
+                    <GridViewColumn Width="75" Header="Beoordeling"></GridViewColumn>
+                    <GridViewColumn Width="100" Header="Bedekkingsklasse"></GridViewColumn>
+                </GridView>
+            </ListView.View>
+
+        </ListView>
+    </Grid>
+</Window>

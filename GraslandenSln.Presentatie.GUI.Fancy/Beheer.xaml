@@ -1,0 +1,282 @@
+﻿<Window x:Class="GraslandenSln.Presentatie.GUI.Fancy.Beheer"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GraslandenSln.Presentatie.GUI.Fancy"
+        mc:Ignorable="d"
+        Title="Beheer"
+        Height="760"
+        Width="1400"
+        WindowStartupLocation="CenterScreen"
+        Background="#F7F9FC">
+
+    <Window.Resources>
+
+        <!-- Colors -->
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#2563EB"/>
+        <SolidColorBrush x:Key="PrimaryLightBrush" Color="#EAF1FF"/>
+        <SolidColorBrush x:Key="CardBorderBrush" Color="#D9E2F2"/>
+        <SolidColorBrush x:Key="TextDarkBrush" Color="#0F172A"/>
+        <SolidColorBrush x:Key="TextGrayBrush" Color="#475569"/>
+
+        <!-- Card Style -->
+        <Style x:Key="CardButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="25"/>
+            <Setter Property="Margin" Value="15"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Width" Value="360"/>
+            <Setter Property="Height" Value="430"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="18">
+                            <ContentPresenter HorizontalAlignment="Stretch"
+                                              VerticalAlignment="Stretch"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Main Button -->
+        <Style x:Key="PrimaryActionButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="58"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Back Button -->
+        <Style x:Key="SoftButton" TargetType="Button" BasedOn="{StaticResource PrimaryActionButton}">
+            <Setter Property="Background" Value="#EAF1FF"/>
+            <Setter Property="Foreground" Value="#2563EB"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Height" Value="44"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="35">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0"
+                    Width="100"
+                    Content="← Terug"
+                    Style="{StaticResource SoftButton}"
+                    Click="TerugButtonClick"/>
+
+            <StackPanel Grid.Column="0"
+                        Grid.ColumnSpan="2"
+                        HorizontalAlignment="Center">
+                <TextBlock Text="Wat wilt u beheren?"
+                           FontSize="46"
+                           FontWeight="Bold"
+                           Foreground="{StaticResource TextDarkBrush}"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock Text="Kies een optie om verder te gaan"
+                           FontSize="20"
+                           Margin="0,8,0,0"
+                           Foreground="{StaticResource TextGrayBrush}"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Cards -->
+        <UniformGrid Grid.Row="2"
+                     Columns="3"
+                     HorizontalAlignment="Center">
+
+            <!-- Grasland toevoegen -->
+            <Button Style="{StaticResource CardButtonStyle}"
+                    Click="GraslandToevoegenButtonClick">
+                
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="140"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="70"/>
+                    </Grid.RowDefinitions>
+
+                    <Border 
+                            Margin="0 20 0 0"
+                            Width="120"
+                            Height="120"
+                            CornerRadius="60"
+                            Background="{StaticResource PrimaryLightBrush}"
+                            HorizontalAlignment="Center">
+
+                        <TextBlock Text="🌿"
+                                   FontSize="46"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Center"/>
+                    </Border>
+
+                    <TextBlock Grid.Row="1"
+                               Text="Grasland"
+                               FontSize="34"
+                               FontWeight="SemiBold"
+                               Margin="0,25,0,0"
+                               Foreground="{StaticResource PrimaryBrush}"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Grid.Row="2"
+                               Text="Voeg een nieuw grasland toe aan een campus."
+                               FontSize="18"
+                               Margin="0,18,0,0"
+                               Foreground="{StaticResource TextGrayBrush}"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"/>
+
+                    <Button Grid.Row="4"
+                            Style="{StaticResource PrimaryActionButton}"
+                            Content="Toevoegen"/>
+                </Grid>
+            </Button>
+
+            <!-- Campus toevoegen -->
+            <Button Style="{StaticResource CardButtonStyle}"
+                    Click="CampusToevoegenButtonClick">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="140"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="70"/>
+                    </Grid.RowDefinitions>
+
+                    <Border 
+                            Margin="0 20 0 0"
+                            Width="120"
+                            Height="120"
+                            CornerRadius="60"
+                            Background="{StaticResource PrimaryLightBrush}"
+                            HorizontalAlignment="Center">
+
+                        <TextBlock Text="🏫"
+                                   FontSize="44"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Center"/>
+                    </Border>
+
+                    <TextBlock Grid.Row="1"
+                               Text="Campus"
+                               FontSize="34"
+                               FontWeight="SemiBold"
+                               Margin="0,25,0,0"
+                               Foreground="{StaticResource PrimaryBrush}"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Grid.Row="2"
+                               Text="Voeg een nieuwe campus toe."
+                               FontSize="18"
+                               Margin="0,18,0,0"
+                               Foreground="{StaticResource TextGrayBrush}"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"/>
+
+                    <Button Grid.Row="4"
+                            Style="{StaticResource PrimaryActionButton}"
+                            Content="Toevoegen"/>
+                </Grid>
+            </Button>
+
+            <!-- Beheertype wijzigen -->
+            <Button Style="{StaticResource CardButtonStyle}"
+                    Click="GraslandBeheertypeWijzigenButtonClick">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="140"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="70"/>
+                    </Grid.RowDefinitions>
+
+                    <Border 
+                            Margin="0 20 0 0"
+                            Width="120"
+                            Height="120"
+                            CornerRadius="60"
+                            Background="{StaticResource PrimaryLightBrush}"
+                            HorizontalAlignment="Center">
+
+                        <TextBlock Text="⚙️"
+                                   FontSize="42"
+                                   VerticalAlignment="Center"
+                                   HorizontalAlignment="Center"/>
+                    </Border>
+
+                    <TextBlock Grid.Row="1"
+                               Text="Beheertype"
+                               FontSize="34"
+                               FontWeight="SemiBold"
+                               Margin="0,25,0,0"
+                               Foreground="{StaticResource PrimaryBrush}"
+                               HorizontalAlignment="Center"/>
+
+                    <TextBlock Grid.Row="2"
+                               Text="Pas het beheertype van een bestaand grasland aan."
+                               FontSize="18"
+                               Margin="0,18,0,0"
+                               Foreground="{StaticResource TextGrayBrush}"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center"/>
+
+                    <Button Grid.Row="4"
+                            Style="{StaticResource PrimaryActionButton}"
+                            Content="Wijzigen"/>
+                </Grid>
+            </Button>
+
+        </UniformGrid>
+
+        <!-- Footer -->
+        <Border Grid.Row="3"
+                Margin="0,25,0,0"
+                Background="#EEF4FF"
+                CornerRadius="14"
+                Padding="18">
+        </Border>
+    </Grid>
+</Window>
